@@ -1,0 +1,19 @@
+{
+  "name": "presentation-form-harness",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node harness/check.mjs src",
+    "explore": "node harness/check.mjs src --stage explore",
+    "selftest": "node harness/selftest.mjs",
+    "examples": "node harness/make-examples.mjs",
+    "start": "node harness/start.mjs",
+    "lock": "node harness/lock.mjs",
+    "review:pack": "node harness/review.mjs pack",
+    "review:check": "node harness/review.mjs check",
+    "compose": "python3 harness/compose.py && pdftoppm -r 110 -png -singlefile out/submit.pdf out/submit"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
