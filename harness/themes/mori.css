@@ -1,0 +1,17 @@
+/* 方向5「墨と森」: 白い紙、見出しは太いゴシック、本文は明朝。色は題材（鳥海の自然公園）から拾った深い緑を1色、項目名だけに使う。
+   見出しの一語だけ色を変える、赤茶の差し色、字間を空けた小ラベルは使わない（DDR-0012）。 */
+:root {
+  --font-text: "Hiragino Mincho ProN", "Hiragino Mincho Pro", serif;
+  --fw-regular: 300;
+  --fw-heavy: 800;
+  --c-paper: #ffffff;
+  --c-ink: #16181a;
+  --c-ink-2: #4d5257;
+  --c-line: #b9bec2;
+  --c-tint: #eef2ee;
+  --c-accent: #1d5a3a;
+  --c-on-accent: #ffffff;
+  --c-deep: #16181a;
+  --c-on-deep: #ffffff;
+  --c-on-deep-2: #c9ced3;
+}

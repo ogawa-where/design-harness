@@ -1,0 +1,30 @@
+/* 用紙とグリッドの骨組み。ここは書類ごとに変えない。行の割り方は patterns/*.css が決める。 */
+@page { size: 297mm 210mm; margin: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--c-paper); }
+body {
+  font-family: var(--font-text);
+  font-size: var(--fs-2);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--c-ink);
+  font-feature-settings: "palt" 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
+ul, ol { list-style: none; }
+svg { display: block; }
+.sheet {
+  position: relative;
+  width: var(--page-w);
+  height: var(--page-h);
+  padding: var(--page-margin);
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: var(--sp-5);
+}
+
+/* 強調は太さだけで示す。斜体は使わない */
+strong, em { font-weight: var(--fw-bold); font-style: normal; }

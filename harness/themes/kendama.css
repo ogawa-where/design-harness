@@ -1,0 +1,14 @@
+/* 方向3「木と赤玉」: 生成りの紙、木の色の面、けん玉の玉の赤。手で繰り返した経験を前に出す。 */
+:root {
+  --font-latin: "Futura", "Avenir Next", "Hiragino Sans", sans-serif;
+  --c-paper: #fbf7f0;
+  --c-ink: #231815;
+  --c-ink-2: #5c4f47;
+  --c-line: #d3c3a6;
+  --c-tint: #efe3cd;
+  --c-accent: #c22a1c;
+  --c-on-accent: #ffffff;
+  --c-deep: #2b1d17;
+  --c-on-deep: #fbf7f0;
+  --c-on-deep-2: #d3c3a6;
+}

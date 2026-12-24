@@ -1,0 +1,69 @@
+/* 制約の層: 値はここと themes/ にだけ置く。ほかのファイルに色・寸法・書体を直書きしない（TOK-001, TOK-002）。
+   ここは既定値。見た目の方向は themes/*.css が同じ名前の値を上書きして決める。名前を足すときは DDR を1件書く。 */
+:root {
+  /* 用紙（A4 横）とグリッド。テーマでは変えない */
+  --page-w: 297mm;
+  --page-h: 210mm;
+  --page-margin: 10mm;
+  --grid-cols: 12;
+  --grid-gutter: 4mm;
+  --col: calc((var(--page-w) - 2 * var(--page-margin) - 11 * var(--grid-gutter)) / 12);
+
+  /* 文字サイズ（pt）。これ以外のサイズは使えない（TYP-002）。最小は --fs-1（TYP-001） */
+  --fs-1: 8pt;
+  --fs-2: 9.5pt;
+  --fs-3: 11pt;
+  --fs-4: 14pt;
+  --fs-5: 20pt;
+  --fs-6: 32pt;
+  --fs-7: 46pt;
+
+  /* 行送り */
+  --lh-tight: 1.2;
+  --lh-snug: 1.45;
+  --lh-body: 1.7;
+
+  /* 太さ */
+  --fw-regular: 300;
+  --fw-bold: 600;
+  --fw-heavy: 800;
+
+  /* 字間 */
+  --ls-0: 0;
+  --ls-tight: 0.02em;
+  --ls-wide: 0.12em;
+
+  /* 書体。端末に入っている書体か、form/assets/fonts に置いたファイルだけを使う（SRC-003） */
+  --font-text: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-display: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-latin: "Avenir Next", "Helvetica Neue", "Hiragino Sans", sans-serif;
+
+  /* 余白（mm） */
+  --sp-1: 1mm;
+  --sp-2: 2mm;
+  --sp-3: 3mm;
+  --sp-4: 4mm;
+  --sp-5: 6mm;
+  --sp-6: 8mm;
+  --sp-7: 12mm;
+
+  /* 線と角 */
+  --bw-1: 0.25mm;
+  --bw-2: 0.6mm;
+  --radius-0: 0;
+  --radius-1: 1mm;
+  --radius-2: 3mm;
+
+  /* 色。紙・墨2段・線・淡い面・差し色・濃い面。これ以外の色は紙面に出せない（COL-002） */
+  --c-paper: #ffffff;
+  --c-ink: #14171a;
+  --c-ink-2: #4a5158;
+  --c-line: #c9ced3;
+  --c-tint: #f2f4f5;
+  --c-accent: #0b5cad;
+  --c-hot: #0b5cad; /* 強調の上の2段（色つき、色つきの太字）に使う色。決めていないテーマでは強調色と同じ */
+  --c-on-accent: #ffffff;
+  --c-deep: #14171a;
+  --c-on-deep: #ffffff;
+  --c-on-deep-2: #c9ced3;
+}

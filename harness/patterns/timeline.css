@@ -1,0 +1,13 @@
+/* 型「timeline」: 上に主張、中央に横の時間軸、下に結果（大きい面）と、技術・学び（線だけ）。過程を順に追わせる。 */
+.p-timeline { grid-template-rows: auto auto auto; align-content: space-between; }
+.p-timeline > [data-block="hero"] { grid-column: 1 / span 7; grid-row: 1; align-self: start; }
+.p-timeline > [data-block="motif"] { grid-column: 8 / span 3; grid-row: 1; }
+.p-timeline > [data-block="motif"] > .motif { height: calc(var(--sp-7) * 5); }
+.p-timeline > [data-block="meta"] { grid-column: 11 / span 2; grid-row: 1; text-align: right; }
+.p-timeline > [data-block="process"] { grid-column: 1 / span 12; grid-row: 2; }
+.p-timeline > [data-block="result"] { grid-column: 1 / span 6; grid-row: 3; }
+.p-timeline > [data-block="digital"] { grid-column: 7 / span 3; grid-row: 3; padding-top: var(--sp-4); }
+.p-timeline > [data-block="learning"] { grid-column: 10 / span 3; grid-row: 3; padding-top: var(--sp-4); }
+/* 段の番号を大きくし、段の中に余裕を持たせる */
+.p-timeline > [data-block="process"] > .steps > .step { padding-top: var(--sp-3); padding-bottom: var(--sp-3); }
+.p-timeline > [data-block="process"] > .steps > .step::before { font-size: var(--fs-6); margin-bottom: var(--sp-2); }

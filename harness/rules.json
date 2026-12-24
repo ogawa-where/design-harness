@@ -1,0 +1,629 @@
+{
+  "note": "ルールの正典。method は判定する主体: lint（構造と書き方を読む）/ automatic（描画して測る）/ ai-review（作った担当とは別のAIが画像を見る）/ human（本人）。severity は error（1件でも不合格）/ warning（理由を記録すれば通せる）。",
+  "rules": [
+    {
+      "id": "SRC-001",
+      "category": "構造",
+      "title": "主張は1つ",
+      "severity": "error",
+      "method": "lint",
+      "desc": "h1 は1枚に1つ。",
+      "fix": "h1 を1つにし、ほかは h2 以下にする。"
+    },
+    {
+      "id": "SRC-002",
+      "category": "構造",
+      "title": "使える要素と属性",
+      "severity": "error",
+      "method": "lint",
+      "desc": "使ってよい要素と属性だけで書く（check.mjs の一覧）。script、style、iframe、table、a、style 属性などは使えない。",
+      "fix": "一覧にある要素で組む。必要なら一覧に足して DDR を書く。"
+    },
+    {
+      "id": "SRC-003",
+      "category": "構造",
+      "title": "外部から読み込まない",
+      "severity": "error",
+      "method": "lint",
+      "desc": "書体・画像・CSS を外部のURLから読み込まない。",
+      "fix": "ファイルを form/assets に置いて相対パスで読む。"
+    },
+    {
+      "id": "SRC-004",
+      "category": "部品",
+      "title": "部品の一覧",
+      "severity": "error",
+      "method": "lint",
+      "desc": "class は components.json と、選んだ型の class だけを使い、回数の上限を守る。",
+      "fix": "既存の部品で組む。足りなければ部品を追加して DDR を書く。"
+    },
+    {
+      "id": "SRC-005",
+      "category": "文言",
+      "title": "仮の文言",
+      "severity": "error",
+      "method": "lint",
+      "desc": "仮の文言（TODO、ダミー、○○ など）を、本文にも alt にも残さない。",
+      "fix": "本人に確認した内容で埋めるか、その枠を消す。"
+    },
+    {
+      "id": "SRC-006",
+      "category": "文言",
+      "title": "絵文字",
+      "severity": "warning",
+      "method": "lint",
+      "desc": "絵文字を使わない。",
+      "fix": "言葉か図で表す。"
+    },
+    {
+      "id": "SRC-007",
+      "category": "構造",
+      "title": "画像",
+      "severity": "error",
+      "method": "lint",
+      "desc": "img には alt を付け、ファイルは form/assets に置く。",
+      "fix": "alt に図が伝える内容を書く。"
+    },
+    {
+      "id": "SRC-008",
+      "category": "構造",
+      "title": "言語と題",
+      "severity": "error",
+      "method": "lint",
+      "desc": "html に lang=\"ja\"、head に title を置く。",
+      "fix": "追加する。"
+    },
+    {
+      "id": "SRC-009",
+      "category": "構造",
+      "title": "まとまりの名前",
+      "severity": "error",
+      "method": "lint",
+      "desc": "内容のまとまり（.block）には data-block で名前を付ける。同じ名前を2回使わない。",
+      "fix": "data-block=\"枠の名前\" を付ける。"
+    },
+    {
+      "id": "SRC-010",
+      "category": "構造",
+      "title": "読み込む CSS",
+      "severity": "error",
+      "method": "lint",
+      "desc": "読み込む CSS は tokens.css、テーマ1つ（任意）、base.css、components.css、型の CSS 1つ、page.css（任意）を、この順で。",
+      "fix": "検査の届かない場所に見た目を書かない。"
+    },
+    {
+      "id": "SRC-011",
+      "category": "構造",
+      "title": "用紙の外に置かない",
+      "severity": "error",
+      "method": "lint",
+      "desc": "body の中身は main.sheet 1つだけ。文字も図もすべてその中に置く。",
+      "fix": "sheet の外の要素を消す。"
+    },
+    {
+      "id": "SRC-012",
+      "category": "構造",
+      "title": "見えない文字と紛らわしい字を入れない",
+      "severity": "error",
+      "method": "lint",
+      "desc": "ゼロ幅の文字、向きを変える制御文字、結合文字、異体字の指定、ラテン文字に似た別の文字（キリル文字、ギリシャ文字）が、紙面の文・属性・台帳の文に入っていない。",
+      "fix": "その文字を消す。"
+    },
+    {
+      "id": "SRC-013",
+      "category": "構造",
+      "title": "図は部品だけ",
+      "severity": "error",
+      "method": "lint",
+      "desc": "svg は harness/parts にある部品と同じ形のものだけ。変えられるのは色の class と aria-label。自由に線を引くと、数字や文字の形を描けてしまう。",
+      "fix": "部品を使う。新しい図が要るなら harness/parts に足し、DDR に書いて本人の了解を得る。"
+    },
+    {
+      "id": "TOK-001",
+      "category": "値",
+      "title": "page.css に書けるもの",
+      "severity": "error",
+      "method": "lint",
+      "desc": "page.css に書けるのは配置と余白のプロパティだけ（check.mjs の一覧）。色・文字・線・変形・表示の切り替えは書けない。",
+      "fix": "見た目は部品とテーマで決める。足りなければ部品を追加して DDR を書く。"
+    },
+    {
+      "id": "TOK-002",
+      "category": "値",
+      "title": "page.css の値",
+      "severity": "error",
+      "method": "lint",
+      "desc": "page.css の値は、余白のトークン（--sp-*）と決まった語だけ。寸法の直書き、負の値、calc は使えない。",
+      "fix": "tokens.css の値を使う。"
+    },
+    {
+      "id": "TOK-003",
+      "category": "値",
+      "title": "抜け道の構文",
+      "severity": "error",
+      "method": "lint",
+      "desc": "page.css に @ 規則、疑似要素、!important、入れ子、エスケープ、html・body・:root・* への指定を書かない。",
+      "fix": "まとまりと部品に対して書く。"
+    },
+    {
+      "id": "TOK-004",
+      "category": "値",
+      "title": "部品の定義の一致",
+      "severity": "error",
+      "method": "lint",
+      "desc": "components.json と components.css の部品一覧を一致させる。",
+      "fix": "片方にしかない class を直す。"
+    },
+    {
+      "id": "TOK-005",
+      "category": "値",
+      "title": "トークンを決める場所",
+      "severity": "error",
+      "method": "lint",
+      "desc": "トークンを定義できるのは tokens.css とテーマだけ。テーマが上書きできるのは色・書体・太さだけ。",
+      "fix": "用紙・グリッド・文字サイズ・余白は tokens.css で決め、変えるときは DDR を書く。"
+    },
+    {
+      "id": "PAT-001",
+      "category": "型",
+      "title": "型を1つ選ぶ",
+      "severity": "error",
+      "method": "lint",
+      "desc": "main.sheet に、patterns.json の型の class を1つだけ付ける。",
+      "fix": "型を選ぶ。合う型がなければ型を足して DDR を書く。"
+    },
+    {
+      "id": "PAT-002",
+      "category": "型",
+      "title": "型の枠に置く",
+      "severity": "error",
+      "method": "lint",
+      "desc": "まとまりは型の枠の名前だけを使い、必須の枠をすべて置く。色の面（.bleed）は sheet の先頭に、型が認める数まで。文字を入れない。 型が決めた枠の場所を page.css で動かさない。",
+      "fix": "枠の名前を patterns.json に合わせる。"
+    },
+    {
+      "id": "CLM-001",
+      "category": "主張",
+      "title": "台帳にある番号",
+      "severity": "error",
+      "method": "lint",
+      "desc": "data-claim の番号は claims.json にあるものだけ。",
+      "fix": "claims.json に登録する。"
+    },
+    {
+      "id": "CLM-002",
+      "category": "主張",
+      "title": "確認済みだけ載せる",
+      "severity": "error",
+      "method": "lint",
+      "desc": "紙面に載せる主張は確認済みのものだけ。本人の経験は confirmed、外部の事実と引用は verified。確認した人と日付、外部のものは出典と原文の該当箇所が要る。",
+      "fix": "本人に確かめるか、原文と照合する。できなければ載せない。"
+    },
+    {
+      "id": "CLM-005",
+      "category": "主張",
+      "title": "紙面の文と台帳の文の一致",
+      "severity": "error",
+      "method": "lint",
+      "desc": "data-claim を付けた要素の文は、台帳の text と一字一句同じ。1つの要素に番号は1つ。入れ子にしない。中に置ける要素は br だけ。 番号は文をまるごと入れた要素に付け、1つの番号は1か所でだけ使う。台帳の文は文脈ごと登録する。 年月・学年・版の番号などの短い属性は、種類 attr で登録すれば span に付けられる。",
+      "fix": "台帳の text を紙面の文に合わせ、確認を取り直す。"
+    },
+    {
+      "id": "WRD-001",
+      "category": "文言",
+      "title": "誰でも書ける言葉",
+      "severity": "warning",
+      "method": "lint",
+      "desc": "誰でも書ける言葉（brief.json の vagueWords）を使わない。",
+      "fix": "何を、どれだけ、どうやったかに置き換える。"
+    },
+    {
+      "id": "BRF-001",
+      "category": "要件",
+      "title": "未確認の要件",
+      "severity": "warning",
+      "method": "lint",
+      "desc": "要件の未確認（brief.json の unknown と null）を残したまま仕上げない。",
+      "fix": "募集要項で確かめて brief.json を更新する。"
+    },
+    {
+      "id": "DEV-001",
+      "category": "逸脱",
+      "title": "逸脱の宣言の形",
+      "severity": "error",
+      "method": "lint",
+      "desc": "意図した逸脱は src/deviations.json に、ルールの番号・場所（検査が出した指摘の1行と同じ文）・理由・本人の了承と日付をそろえて宣言する。宣言できるのは、機械が見る警告のルールのうち、台帳（CLM）以外。当たる指摘のない宣言は残さない。了承済みの逸脱は、毎回の結果に出る。",
+      "fix": "宣言を直すか、消す。不合格のルールは、宣言ではなく紙面を直す。"
+    },
+    {
+      "id": "PDF-001",
+      "category": "PDF",
+      "title": "1ページ",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "PDF は1ページ。",
+      "fix": "文章を削るか、構成を変える。"
+    },
+    {
+      "id": "PDF-002",
+      "category": "PDF",
+      "title": "用紙",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "PDF の用紙は A4 横（297×210mm）。sheet も同じ寸法で、用紙の左上に置く。",
+      "fix": "@page と .sheet の寸法を直す。"
+    },
+    {
+      "id": "PDF-003",
+      "category": "PDF",
+      "title": "書体の埋め込み",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "書体はすべて PDF に埋め込む。埋め込まれるのはトークンにある書体だけ。",
+      "fix": "トークンの書体を使う。"
+    },
+    {
+      "id": "PDF-004",
+      "category": "PDF",
+      "title": "文字として入っている",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "PDF から主張の文を取り出せる。 PDF から取り出した文字と、紙面の文字が一致する（段の番号を除く）。",
+      "fix": "文字を画像にしない。"
+    },
+    {
+      "id": "PDF-005",
+      "category": "PDF",
+      "title": "ファイルサイズ",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "ファイルサイズは上限以内。",
+      "fix": "画像を軽くする。"
+    },
+    {
+      "id": "NET-001",
+      "category": "PDF",
+      "title": "通信しない",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "描画のときに外部と通信しない。",
+      "fix": "外部の読み込みを外す。"
+    },
+    {
+      "id": "LAY-001",
+      "category": "配置",
+      "title": "余白の内側",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "文字と図は用紙の余白の内側に収める。色の面（.bleed）だけは用紙の端まで使える。",
+      "fix": "はみ出した要素を枠の中に戻す。"
+    },
+    {
+      "id": "LAY-002",
+      "category": "配置",
+      "title": "あふれ",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "文字があふれていない（枠の中でも、用紙の外でも）。",
+      "fix": "文章を削る。"
+    },
+    {
+      "id": "LAY-003",
+      "category": "配置",
+      "title": "文字の重なり",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "文字どうしが重ならない。 文字の上に、図・色の面・画像がかぶさっていない（全部の行で確かめる）。",
+      "fix": "配置を直す。"
+    },
+    {
+      "id": "LAY-004",
+      "category": "配置",
+      "title": "グリッド",
+      "severity": "warning",
+      "method": "automatic",
+      "desc": "まとまりの左右の端を12列のグリッドに合わせる。",
+      "fix": "型の枠に置く。"
+    },
+    {
+      "id": "LAY-005",
+      "category": "配置",
+      "title": "密度",
+      "severity": "warning",
+      "method": "automatic",
+      "desc": "文字が占める面積の割合と、下端の空きを範囲に収める（目安）。",
+      "fix": "量を調整する。意図があれば理由を記録して通す。"
+    },
+    {
+      "id": "LAY-006",
+      "category": "配置",
+      "title": "隠さない・縮めない",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "要素を隠したり、縮めたり、変形したりしない（display:none、透明、transform、scale、zoom、切り抜き、影、詰めすぎた行送りなど）。",
+      "fix": "文章を削るか、構成を変える。"
+    },
+    {
+      "id": "LAY-007",
+      "category": "配置",
+      "title": "大きな空き",
+      "severity": "warning",
+      "method": "automatic",
+      "desc": "余白の内側に、文字も図も面もない大きな長方形の空きが残っていない（目安は brief.json の maxEmptyRect）。意図した空きなら、逸脱として宣言する。",
+      "fix": "枠の中身を足すか、配置を寄せる。型が合っていないなら型を変える。"
+    },
+    {
+      "id": "TYP-001",
+      "category": "文字",
+      "title": "最小サイズ",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "文字は最小サイズ（brief.json の minFontPt）以上。",
+      "fix": "小さくして収めず、文章を削る。"
+    },
+    {
+      "id": "TYP-002",
+      "category": "文字",
+      "title": "サイズの段階",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "文字サイズは tokens.css の段階だけ。",
+      "fix": "--fs-* を使う部品で組む。"
+    },
+    {
+      "id": "TYP-003",
+      "category": "文字",
+      "title": "1行の字数",
+      "severity": "warning",
+      "method": "automatic",
+      "desc": "本文の1行は上限の字数（brief.json の maxCharsPerLine）以内。",
+      "fix": "枠の幅を狭めるか、段を分ける。"
+    },
+    {
+      "id": "TYP-004",
+      "category": "文字",
+      "title": "行末の孤立",
+      "severity": "warning",
+      "method": "automatic",
+      "desc": "段落の最後の行が2字以下にならない。",
+      "fix": "言い回しを調整する。"
+    },
+    {
+      "id": "TYP-005",
+      "category": "文字",
+      "title": "書体",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "書体はトークンの3つ（本文・見出し・欧文）だけ。",
+      "fix": "部品の書体をそのまま使う。"
+    },
+    {
+      "id": "COL-001",
+      "category": "色",
+      "title": "コントラスト",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "文字と、その真下にある面のコントラスト比は 4.5 以上（18pt 以上、または 14pt 以上の太字は 3 以上）。",
+      "fix": "色の組み合わせか、置く場所を変える。"
+    },
+    {
+      "id": "COL-002",
+      "category": "色",
+      "title": "パレット",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "紙面に出る色は、トークンの色だけ（文字、面、線、図、影、下線を含む）。グラデーションは使わない。",
+      "fix": "--c-* を使う部品で組む。"
+    },
+    {
+      "id": "CNT-001",
+      "category": "文言",
+      "title": "総字数",
+      "severity": "warning",
+      "method": "automatic",
+      "desc": "総字数を範囲（brief.json の totalChars）に収める。",
+      "fix": "量を調整する。"
+    },
+    {
+      "id": "CLM-003",
+      "category": "主張",
+      "title": "数字と引用は台帳から",
+      "severity": "error",
+      "method": "automatic",
+      "desc": "台帳の番号がない文に、数字（上付き・分数・丸数字・ローマ数字を含む）、引用符と括弧（丸括弧を除く）、％がない。字は正規化の前後の両方で見る。文のまとまりごとに見る。title と alt、aria-label も対象。brief.json の allowedTerms にある用語（3D など）は、後ろに単位が続かないときだけ除く。",
+      "fix": "台帳に登録して data-claim を付ける。飾りの番号は部品のカウンターで出す。"
+    },
+    {
+      "id": "CLM-004",
+      "category": "主張",
+      "title": "数量や順位に読める言い回しを、本人が確かめる",
+      "severity": "warning",
+      "method": "automatic",
+      "desc": "漢数字（旧字を含む）や、倍・半分・過去最高・優勝など、数量や順位に読める言い回しを、前後の文と一緒にすべて並べる。機械では合否を決めない。字の一覧で追う方式は破られ続けたので、毎回、本人が読んで確かめる。brief.json の numberIdioms にある、数を言わない熟語（十分、一緒など）は除く。",
+      "fix": "事実なら、そのままでよい（数字に直すなら台帳に登録する）。事実でない、または確かめられないなら、文を直す。"
+    },
+    {
+      "id": "PAT-003",
+      "category": "型",
+      "title": "枠の字数",
+      "severity": "warning",
+      "method": "automatic",
+      "desc": "各枠の字数を patterns.json の目安以内にする。",
+      "fix": "文章を削る。"
+    },
+    {
+      "id": "AIR-001",
+      "category": "伝わり方",
+      "title": "主張が読み取れる",
+      "severity": "error",
+      "method": "ai-review",
+      "desc": "3秒見て、主張が1つ読み取れる。読み取った主張が、作り手が意図した主張（レビューの資料の最後にある）と合う。",
+      "fix": "主張を h1 に書き、競合する強調を減らす。"
+    },
+    {
+      "id": "AIR-002",
+      "category": "伝わり方",
+      "title": "読む順",
+      "severity": "error",
+      "method": "ai-review",
+      "desc": "読む順が迷わず決まり、型が意図した順（レビューの資料にある、枠の順）と合う。",
+      "fix": "大きさ・位置・余白で順を作る。"
+    },
+    {
+      "id": "AIR-003",
+      "category": "伝わり方",
+      "title": "過程が見える",
+      "severity": "error",
+      "method": "ai-review",
+      "desc": "結果だけでなく、過程（何が壁で、どう工夫し、どう直したか）が読み取れる。",
+      "fix": "過程を steps で見せる。"
+    },
+    {
+      "id": "AIR-004",
+      "category": "伝わり方",
+      "title": "デジタルの経験",
+      "severity": "error",
+      "method": "ai-review",
+      "desc": "デジタル・テクノロジーを使った経験が、具体的に1つ以上読み取れる。",
+      "fix": "何を使い、何を作ったかを書く。"
+    },
+    {
+      "id": "AIR-005",
+      "category": "伝わり方",
+      "title": "置き換えテスト",
+      "severity": "warning",
+      "method": "ai-review",
+      "desc": "主張と結びの文を、別の応募者・別の会社宛てに置き換えても成り立つなら不合格。",
+      "fix": "本人しか書けない事実か、この会社でなければ成り立たない理由に替える。"
+    },
+    {
+      "id": "AIR-006",
+      "category": "見た目",
+      "title": "白黒でも伝わる",
+      "severity": "warning",
+      "method": "ai-review",
+      "desc": "白黒で刷っても意味が伝わる。色だけで区別していない。",
+      "fix": "言葉・位置・太さでも区別する。"
+    },
+    {
+      "id": "AIR-007",
+      "category": "見た目",
+      "title": "ありがちな作り",
+      "severity": "warning",
+      "method": "ai-review",
+      "desc": "ありがちな作り（同じ形のカードの横並び、意味のない飾り、全見出しのアイコン）になっていない。生成AIに作らせたと見える作りがない。見た目では、色の札やマーカー、淡い面の囲み、同じ大きさの箱を並べた図、内容を足さない挿絵、何か所にも散った差し色、見出しの一語だけ色を変える強調、見出しの上や下の短い線、字間を空けた小ラベル、細い罫の格子、赤茶やテラコッタの差し色、どの文字も同じ強さ、どの区画も同じ型、全幅の大きな題のすぐ下に小さな説明文を置く組み（Webページの冒頭に見える）、極太のゴシックと細い明朝の対比、応募先の様式と書体や線の調子がかけ離れた組み。文では、太字の言い切りに説明を続ける箇条書きの三連、二字の言葉をそろえた並び、「AとBのかけ合わせ」を記号で書く言い方、同じ言い回しの繰り返し、誰にでも書ける標語、用語だけを並べて中身が見えない文。",
+      "fix": "内容の重みに合わせて大きさと形を変える。飾りを引き、本人を主語にして固有名詞と動詞で書く。"
+    },
+    {
+      "id": "AIR-008",
+      "category": "伝わり方",
+      "title": "言い過ぎ",
+      "severity": "error",
+      "method": "ai-review",
+      "desc": "言い過ぎがない。デザインハーネスを語るなら、機械で判定できる下限を守る仕組みとして書く。上限を上げる、良さを保証する、らしさを規則にできる、とは書かない。",
+      "fix": "主張を「下限を守る」「学びを次に戻す」の範囲に収める。"
+    },
+    {
+      "id": "AIR-009",
+      "category": "見た目",
+      "title": "他社の資料に見えない",
+      "severity": "error",
+      "method": "ai-review",
+      "desc": "他社のロゴ・商標・公式の紙面に見える作りを使っていない。応募先の会社が作った資料に見えない。",
+      "fix": "自分の書類として作る。会社名は文字で書く。"
+    },
+    {
+      "id": "AIR-010",
+      "category": "見た目",
+      "title": "図が文字の邪魔をしない",
+      "severity": "warning",
+      "method": "ai-review",
+      "desc": "図や色の面が文字の邪魔をしていない。図が、枠や色の面の縁に接していない。白黒にしても図の線が見える。",
+      "fix": "図を小さくするか、文字や縁から離す。"
+    },
+    {
+      "id": "AIR-011",
+      "category": "見た目",
+      "title": "モチーフが主張を示す",
+      "severity": "warning",
+      "method": "ai-review",
+      "desc": "モチーフの絵が、見出しの言葉と同じことを示している（見出しが「入る」と言うなら、絵でも入っている）。絵と文のあいだに、つながりを示す配置がある。飾りだけになっていない。",
+      "fix": "絵を見出しに合わせて描き直すか、見出しの近くに置く。つながらないなら外す。"
+    },
+    {
+      "id": "HUM-001",
+      "category": "本人",
+      "title": "事実",
+      "severity": "error",
+      "method": "human",
+      "desc": "本人の経験として書いたことが、すべて事実である。",
+      "fix": "本人が直す。"
+    },
+    {
+      "id": "HUM-002",
+      "category": "本人",
+      "title": "自分の言葉",
+      "severity": "error",
+      "method": "human",
+      "desc": "自分の言葉で説明できる。面接で聞かれて答えられる。",
+      "fix": "説明できない言葉を外す。"
+    },
+    {
+      "id": "HUM-003",
+      "category": "本人",
+      "title": "要項に合う",
+      "severity": "error",
+      "method": "human",
+      "desc": "募集要項の指定（様式・形式・項目・締切）に合っている。PDF の作成者名などの情報も確かめる。",
+      "fix": "要項を見て直す。"
+    },
+    {
+      "id": "HUM-004",
+      "category": "本人",
+      "title": "採否",
+      "severity": "error",
+      "method": "human",
+      "desc": "自動の検査とAIレビューに通っても、出すかどうかは本人が決める。",
+      "fix": "— 提出の前に、git の状態がきれいなことを確かめて、本人が自分で検査を回す（README の「提出の前に、本人がすること」）。"
+    },
+    {
+      "id": "HUM-005",
+      "category": "本人",
+      "title": "画像の中身",
+      "severity": "error",
+      "method": "human",
+      "desc": "画像を使ったときは、その中の文字・数字・色を本人が確かめる。検査は画像の中を見ない。",
+      "fix": "画像の中に主張を入れない。"
+    }
+  ],
+  "notCovered": [
+    "画像の中身（画像に入れた文字・数字・色）は検査できない。画像を使うときは本人が見る（HUM-001、HUM-003）。",
+    "色の好み、書体の品位、余白の気持ちよさは判定しない。preferences.md に選択と理由を残す。",
+    "印刷したときの色と、ほかの端末での表示は確かめていない。PDF に書体を埋め込むところまで。",
+    "提出先のシステムで開けるかは確かめられない。",
+    "言い換えで書いた数量（半分、ほとんど など）は CLM-003・CLM-004 を通り抜ける。AIレビューと本人が見る。",
+    "図・色の面と文字の重なりは、コントラスト（COL-001）でしか見ない。読みやすさは AIR-010 で見る。",
+    "検査スクリプトやルールを書き換えれば、検査そのものを変えられる。lock.json で変更を検出するが、防ぐことはできない。変更は git の履歴に残す。",
+    "台帳の確認欄と逸脱の了承欄は、形しか見ない。作る担当が「本人」と書けば通る。検査のたびに台帳の全件を「人が確かめること」として出すので、本人が読んで確かめる。",
+    "lock は、作る担当が DDR を書いて取り直せば通る。取り直しがコミットされていないときは注意を出すが、防ぐことはできない。",
+    "数字を使わない数量や順位の言い方は、機械では合否を決めない。拾える言い回しを毎回並べて本人に見せるが、拾えない言い方（ひらがな、言い換え、見た目の似た字）は残る。AI レビューと本人の目で見る。",
+    "検査をする人と作る人が同じ端末にいる限り、検査のファイルそのものを差し替える手口は防げない。提出の前に、本人が、ハーネスがコミット済みの版と同じ状態（git status がきれい）で、自分で検査を回す。"
+  ],
+  "categories": {
+    "構造": "検査が紙面の全部を見られるようにするため。見えない場所に内容や見た目を置かせない。",
+    "部品": "使う形を絞ると、紙面のどこも同じ決まりで組める。",
+    "値": "色や寸法を1か所で決めると、変えたときに全体がそろう。",
+    "型": "配置の骨組みを先に決め、枠ごとに書く量の見当をつける。",
+    "主張": "選考の書類で、事実の誤りは取り返せない。確かめたものだけを載せる。",
+    "文言": "仮の文や、誰でも書ける言葉が残るのを防ぐ。",
+    "要件": "募集要項を確かめないまま仕上げない。",
+    "逸脱": "意図した崩しと、事故の崩しを区別する。",
+    "PDF": "提出するのは PDF。画面でよく見えても、PDF が壊れていれば意味がない。",
+    "配置": "収まっていること、重なっていないことは、機械が確かめられる下限。",
+    "文字": "読める大きさと、そろった段階を保つ。",
+    "色": "読めるコントラストと、決めた色数を保つ。",
+    "伝わり方": "規則どおりでも、伝わらなければ意味がない。値の照合では決められないので、別の目で見る。",
+    "見た目": "規則では測れない読みやすさと、借り物に見えないこと。",
+    "本人": "事実かどうか、出すかどうかは、本人にしか決められない。"
+  }
+}

@@ -1,0 +1,50 @@
+/* 制約の層: 使ってよい部品。一覧は components.json と一致させる（TOK-004）。
+   部品を足す・変えるときは、両方を直して DDR を1件書く。 */
+.block { min-width: 0; min-height: 0; position: relative; }
+.bleed { position: absolute; background: var(--c-deep); }
+.eyebrow { font-family: var(--font-latin); font-size: var(--fs-1); font-weight: var(--fw-bold); letter-spacing: var(--ls-wide); color: var(--c-accent); line-height: var(--lh-tight); margin-bottom: var(--sp-2); }
+.headline { font-family: var(--font-display); font-size: var(--fs-6); font-weight: var(--fw-heavy); line-height: var(--lh-tight); letter-spacing: var(--ls-tight); }
+.headline-xl { font-size: var(--fs-7); }
+.lede { font-size: var(--fs-3); line-height: var(--lh-body); margin-top: var(--sp-4); }
+.heading { font-family: var(--font-display); font-size: var(--fs-4); font-weight: var(--fw-heavy); line-height: var(--lh-snug); margin-bottom: var(--sp-2); }
+.subheading { font-size: var(--fs-3); font-weight: var(--fw-bold); line-height: var(--lh-snug); margin-bottom: var(--sp-1); }
+.body { font-size: var(--fs-2); line-height: var(--lh-body); }
+.pull { font-family: var(--font-display); font-size: var(--fs-5); font-weight: var(--fw-heavy); line-height: var(--lh-snug); }
+.steps { display: grid; column-gap: var(--grid-gutter); row-gap: var(--sp-3); counter-reset: step; }
+.steps-row { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: var(--bw-2) solid var(--c-ink); } /* 頭の線を1本につなぎ、時間の流れとして見せる。段の縁は紙面の列にそろう */
+.steps-row > .step { border-top: 0; }
+.steps-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.step { counter-increment: step; padding-top: var(--sp-2); border-top: var(--bw-2) solid var(--c-ink); }
+.step::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--font-latin); font-size: var(--fs-4); font-weight: var(--fw-bold); color: var(--c-accent); line-height: var(--lh-tight); margin-bottom: var(--sp-1); }
+.stat { padding-top: var(--sp-2); border-top: var(--bw-1) solid var(--c-line); }
+.stat-value { font-family: var(--font-latin); font-size: var(--fs-6); font-weight: var(--fw-bold); line-height: var(--lh-tight); color: var(--c-accent); }
+.stat-label { font-size: var(--fs-1); color: var(--c-ink-2); line-height: var(--lh-snug); }
+.quote { padding-left: var(--sp-3); border-left: var(--bw-2) solid var(--c-accent); font-size: var(--fs-3); line-height: var(--lh-body); }
+.panel { padding: var(--sp-4); background: var(--c-tint); border-radius: var(--radius-2); }
+.on-deep { color: var(--c-on-deep); }
+.on-deep-2 { color: var(--c-on-deep-2); }
+.on-deep .eyebrow { color: var(--c-on-deep-2); }
+.on-deep .body { color: var(--c-on-deep); }
+.note { font-size: var(--fs-1); color: var(--c-ink-2); line-height: var(--lh-body); }
+.tag { display: inline-block; padding: var(--sp-1) var(--sp-2); font-size: var(--fs-1); font-weight: var(--fw-bold); line-height: var(--lh-tight); color: var(--c-on-accent); background: var(--c-accent); border-radius: var(--radius-1); }
+.rule { border-top: var(--bw-2) solid var(--c-ink); }
+.meta { font-family: var(--font-latin); font-size: var(--fs-2); font-weight: var(--fw-bold); letter-spacing: var(--ls-wide); line-height: var(--lh-snug); }
+.figure { display: block; }
+.caption { font-size: var(--fs-1); color: var(--c-ink-2); line-height: var(--lh-snug); }
+.source { font-size: var(--fs-1); color: var(--c-ink-2); line-height: var(--lh-snug); }
+.motif { width: 100%; height: 100%; overflow: visible; }
+.m-accent { fill: var(--c-accent); stroke: none; }
+.m-ink { fill: var(--c-ink); stroke: none; }
+.m-tint { fill: var(--c-tint); stroke: none; }
+.m-wood { fill: var(--c-line); stroke: none; }
+.m-paper { fill: var(--c-paper); stroke: none; }
+.m-on-deep { fill: var(--c-on-deep); stroke: none; }
+.m-line { fill: none; stroke: var(--c-ink); stroke-width: var(--bw-2); stroke-linecap: round; }
+.m-line-soft { fill: none; stroke: var(--c-line); stroke-width: var(--bw-2); stroke-linecap: round; }
+.m-line-accent { fill: none; stroke: var(--c-accent); stroke-width: var(--bw-2); stroke-linecap: round; }
+.m-line-on-deep { fill: none; stroke: var(--c-on-deep-2); stroke-width: var(--bw-2); stroke-linecap: round; }
+.m-dash { stroke-dasharray: 0.1 2.4; }
+
+/* 折り返し: 見出しは文節で折り、行の長さをそろえる。本文は行末に1〜2字だけ残さない */
+.headline, .heading, .subheading, .pull, .lede { word-break: auto-phrase; text-wrap: balance; }
+.body, .note, .caption { word-break: auto-phrase; text-wrap: pretty; line-break: strict; }

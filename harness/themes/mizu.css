@@ -1,0 +1,14 @@
+/* 方向2「水」: 澄んだ青と深い紺、広い余白。清潔で、技術の話に合う。特定の会社の色をなぞったものではない。 */
+:root {
+  --font-latin: "Avenir Next", "Helvetica Neue", "Hiragino Sans", sans-serif;
+  --c-paper: #ffffff;
+  --c-ink: #0f2533;
+  --c-ink-2: #4b5d68;
+  --c-line: #c5d3da;
+  --c-tint: #eaf3f6;
+  --c-accent: #0a6c8f;
+  --c-on-accent: #ffffff;
+  --c-deep: #0f2f44;
+  --c-on-deep: #ffffff;
+  --c-on-deep-2: #b9d2dd;
+}

@@ -1,0 +1,113 @@
+/* 型「pair」: 応募先が配った様式に重ねて出す紙面で、2つの経験を 左（広い）と 右（狭い）に並べる。
+   左は主の経験を 背景・課題・工夫・結果 の段で、右は従の経験を きっかけ・工夫・結果 の段で読ませる。
+   下に、淡い面の1行（紙面の作り方など、2つの箱に入らない事実を、自分を主語にして言い切る）。箱と見出し帯の調子は型 form と同じ（DDR-0013、DDR-0015）。
+   段は、小さな項目名（subheading）と、そのすぐ後の本文（body）か箇条書き（ul）の組。絵は本文のすぐ後に置くと、その段の右に入る。 */
+
+html:has(.p-pair) { --c-paper: #ffffff; }
+
+.p-pair { padding-top: 56mm; padding-bottom: 11mm; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: var(--sp-2); }
+
+.p-pair > [data-block="hero"] { grid-column: 1 / span 12; grid-row: 1; display: flex; align-items: center; column-gap: var(--sp-4); }
+.p-pair > [data-block="hero"] > .headline { font-size: var(--fs-6); font-weight: var(--fw-bold); letter-spacing: var(--ls-0); }
+.p-pair > [data-block="hero"] > .headline > strong { color: var(--c-accent); font-weight: inherit; }
+.p-pair > [data-block="hero"] > .lede { font-size: var(--fs-2); line-height: var(--lh-snug); margin-top: 0; color: var(--c-ink); }
+/* 題の右に、題と同じ高さの絵を1つ置ける */
+.p-pair > header[data-block="hero"] > .figure { display: block; min-height: 0; padding: 0; border-width: 0; }
+.p-pair > header[data-block="hero"] > .figure > img { display: block; height: 13mm; width: auto; border-width: 0; }
+
+.p-pair > [data-block="main"] { grid-column: 1 / span 7; grid-row: 2; }
+.p-pair > [data-block="sub"] { grid-column: 8 / span 5; grid-row: 2; }
+.p-pair > [data-block="closing"] { grid-column: 1 / span 12; grid-row: 3; padding: var(--sp-1) var(--sp-3) 0; display: flex; align-items: center; justify-content: space-between; column-gap: var(--sp-5); }
+.p-pair > [data-block="closing"] > .body { grid-column: auto; padding: 0; border-top-width: 0; font-size: var(--fs-3); font-weight: var(--fw-bold); line-height: var(--lh-snug); }
+
+.p-pair > section.block { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0; align-content: start; border: var(--bw-1) solid var(--c-line); border-radius: var(--radius-2); padding-bottom: var(--sp-2); }
+.p-pair > .block > .heading { grid-column: 1 / -1; display: block; background-color: var(--c-deep); color: var(--c-on-deep); font-size: var(--fs-3); font-weight: var(--fw-bold); line-height: var(--lh-snug); padding: var(--sp-2) var(--sp-4); margin-bottom: 0; border-radius: var(--radius-2) var(--radius-2) 0 0; }
+.p-pair > .block > .heading > span { font-weight: var(--fw-regular); margin-left: var(--sp-4); }
+/* 見出し帯の頭の札: その経験での立ち位置を、濃い面の短い言葉で示す（作る、使う など） */
+.p-pair > .block > .heading > em { font-style: normal; font-size: var(--fs-2); font-weight: var(--fw-bold); background-color: var(--c-accent); color: var(--c-on-accent); padding: var(--sp-1) var(--sp-3); border-radius: var(--radius-2); margin-right: var(--sp-3); vertical-align: 0.2em; }
+
+/* 段: 左に項目名、右に文。段の間は淡い線 */
+.p-pair > .block > .subheading { grid-column: 1; font-size: var(--fs-2); line-height: var(--lh-body); color: var(--c-accent); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-3); margin-bottom: 0; border-top: var(--bw-1) solid var(--c-tint); }
+.p-pair > .block > .body, .p-pair > .block > ul { grid-column: 2 / -1; font-size: var(--fs-2); line-height: var(--lh-body); padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; border-top: var(--bw-1) solid var(--c-tint); }
+.p-pair > .block > .body:has(+ .figure), .p-pair > .block > ul:has(+ .figure) { grid-column: 2 / -2; }
+.p-pair > .block > .body > strong { font-weight: var(--fw-bold); color: var(--c-ink); }
+.p-pair > .block > .body > em { color: var(--c-accent); margin-right: var(--sp-2); }
+.p-pair > .block > ul { list-style-type: none; }
+.p-pair > .block > ul > li { position: relative; padding-left: var(--sp-4); word-break: auto-phrase; }
+.p-pair > .block > ul > li + li { margin-top: var(--sp-1); }
+.p-pair > .block > ul > li::before { content: ""; position: absolute; left: 0; top: var(--sp-2); width: var(--sp-2); height: var(--sp-2); background-color: var(--c-accent); border-radius: var(--radius-1); }
+
+/* 絵: 本文のすぐ後に置くと、その段の右に入る */
+.p-pair > .block > .figure { grid-column: -2 / -1; display: grid; align-content: start; padding: var(--sp-3) var(--sp-3) 0 0; border-top: var(--bw-1) solid var(--c-tint); min-height: 24mm; }
+.p-pair > .block > .figure > img { width: auto; height: 24mm; object-fit: contain; }
+.p-pair > [data-block="main"] > .body + .figure { grid-column: 3 / -1; grid-auto-flow: column; column-gap: 0; justify-content: end; align-items: start; min-height: 19mm; }
+.p-pair > [data-block="main"] > .body + .figure > img { height: 19mm; border: var(--bw-1) solid var(--c-line); }
+/* 右の箱の絵は、最後の段の下に右寄せで置く */
+.p-pair > [data-block="sub"] > .body:has(+ .figure) { grid-column: 2 / -1; }
+.p-pair > [data-block="sub"] > .figure { grid-column: 1 / -1; justify-items: end; border-top-width: 0; padding-top: 0; min-height: 18mm; }
+.p-pair > [data-block="sub"] > .figure > img { height: 18mm; }
+/* 下の1行は段ではないので、段の線と余白を外す */
+.p-pair > footer[data-block="closing"] > .body { grid-column: auto; padding: 0; border-top-width: 0; font-size: var(--fs-3); font-weight: var(--fw-regular); line-height: var(--lh-snug); color: var(--c-ink); }
+.p-pair > footer[data-block="closing"] > .body > strong { color: var(--c-ink); font-weight: var(--fw-bold); }
+.p-pair > footer[data-block="closing"] > .body > em { font-weight: var(--fw-bold); margin-right: var(--sp-3); }
+/* 左の箱で、絵のない段の文は、行が長くなりすぎないよう右を空ける */
+.p-pair > [data-block="main"] > .body:not(:has(+ .figure)) { padding-right: var(--sp-7); }
+/* 大きな数字（stat-value）: 結果の段で、数字を本文から抜き出して大きく置く。下に、何の数字かを小さく */
+.p-pair > .block > .stat-value { grid-column: 2 / -1; font-size: var(--fs-5); padding: var(--sp-3) var(--sp-3) 0 0; border-top: var(--bw-1) solid var(--c-tint); }
+.p-pair > .block > .stat-label { grid-column: 2 / -1; font-size: var(--fs-2); color: var(--c-ink); padding: 0 var(--sp-3) var(--sp-2) 0; }
+.p-pair > .block > .stat-label + .body { border-top-width: 0; padding-top: 0; }
+/* 数字を2つ並べるとき、2つめの上の線は外す */
+.p-pair > .block > .stat-label + .stat-value { border-top-width: 0; padding-top: var(--sp-2); }
+/* 下の1行の右端: 作ったものの置き場所（印と短いアドレス）。段の絵の決まりは外す */
+.p-pair > footer[data-block="closing"] > .figure { display: flex; align-items: center; column-gap: var(--sp-2); padding: 0; border-top-width: 0; min-height: 0; }
+.p-pair > footer[data-block="closing"] > .figure > img { height: var(--fs-4); width: auto; }
+/* 下の1行の頭に、項目名の代わりの小さな印を置ける（figure を文の前に書く）。印は文に寄せ、右端の置き場所とは離す */
+.p-pair > footer[data-block="closing"] > .figure:first-child { margin-right: calc(var(--sp-3) - var(--sp-5)); }
+.p-pair > footer[data-block="closing"] > .figure:first-child + .body { margin-right: auto; }
+/* 下の1行を、上の箱の写真の人が話している吹き出しにできる（項目名の em を書かず、文を先頭に置く）。行の全体（文と置き場所）を濃い線と淡い面の枠で囲んで箱と見分け、置き場所は文のすぐ右に寄せ、尾は上の箱の写真の人の足元まで伸ばす */
+.p-pair > footer[data-block="closing"]:has(> .body:first-child):not(:has(> .body > em)) { position: relative; padding: var(--sp-1) var(--sp-4); border: var(--bw-1) solid var(--c-accent); border-radius: var(--radius-2); background: var(--c-tint); justify-self: start; justify-content: flex-start; column-gap: var(--sp-6); }
+.p-pair > footer[data-block="closing"]:has(> .body:first-child):not(:has(> .body > em)) > .body { line-height: var(--lh-tight); }
+.p-pair > footer[data-block="closing"]:has(> .body:first-child):not(:has(> .body > em))::before { content: ""; position: absolute; bottom: 100%; left: 147.5mm; border-left: 5mm solid transparent; border-right: 1.5mm solid transparent; border-bottom: 12mm solid var(--c-accent); }
+.p-pair > footer[data-block="closing"]:has(> .body:first-child):not(:has(> .body > em))::after { content: ""; position: absolute; bottom: calc(100% - 0.3mm); left: 147.9mm; border-left: 4.6mm solid transparent; border-right: 0.75mm solid transparent; border-bottom: 10.8mm solid var(--c-tint); }
+.p-pair > footer[data-block="closing"] > .figure > figcaption { font-size: var(--fs-2); color: var(--c-accent); text-decoration: underline; text-underline-offset: 0.6mm; }
+/* 左の箱は絵の列を2つ持つ。工夫の段の絵は右端の列だけ、結果の段の証拠の絵（写真と賞状を横に並べる）は2列ぶんを使う。
+   こうすると、結果の絵が広くても、工夫の段の文は狭くならない */
+.p-pair > section[data-block="main"] { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.p-pair > [data-block="main"] > .body:has(+ .figure) { grid-column: 2; }
+/* 証拠の絵: 写真は段の右いっぱいに大きく、角を丸く。2つめ（賞状）は写真の右上の角に少し重ね、上の段の空きへはみ出させる */
+.p-pair > section[data-block="main"] > .body:not(ul + .body) + .figure { position: relative; }
+.p-pair > section[data-block="main"] > .body:not(ul + .body) + .figure > img { height: 26mm; border: var(--bw-2) solid var(--c-paper); border-radius: var(--radius-1); outline: var(--bw-1) solid var(--c-line); }
+.p-pair > section[data-block="main"] > .body:not(ul + .body) + .figure > img + img { position: absolute; right: var(--sp-3); bottom: calc(100% - 9mm); height: 21mm; margin: 0; border: var(--bw-2) solid var(--c-paper); border-radius: var(--radius-1); outline: var(--bw-1) solid var(--c-line); }
+/* 証拠の絵のすぐ後ろの figure は、作ったものの置き場所の1行（印と短いアドレスを横に並べる） */
+.p-pair > [data-block="main"] > .body + .figure + .figure { grid-column: 2 / -1; display: flex; align-items: center; column-gap: var(--sp-2); min-height: 6mm; padding: 0 var(--sp-3) 0 0; border-top-width: 0; }
+.p-pair > [data-block="main"] > .body + .figure + .figure > img { height: var(--fs-3); width: auto; border-width: 0; }
+.p-pair > [data-block="main"] > .body + .figure + .figure > figcaption { font-size: var(--fs-2); color: var(--c-accent); text-decoration: underline; text-underline-offset: 0.6mm; margin-right: var(--sp-5); }
+/* 工夫の段の右: 絵を1つ置く */
+.p-pair > [data-block="main"] > ul + .figure { align-content: start; min-height: 0; padding: var(--sp-1) 19mm var(--sp-1) 0; }
+.p-pair > [data-block="main"] > ul + .figure > img { height: 18mm; width: auto; }
+/* 作ったものの画面: 箇条書きと締めの1行の段（背景・課題）のすぐ後ろに置いた figure は、箱の右上に、段の線をまたいで浮かせる。
+   スマートフォンの画面の切り抜きを1つ、縦長のまま置く（角を丸め、墨色の縁で囲む） */
+.p-pair > section[data-block="main"] { position: relative; }
+.p-pair > section[data-block="main"] > ul + .body + .figure { position: absolute; grid-column: auto; grid-row: auto; top: 12mm; right: var(--sp-3); display: block; min-height: 0; padding: 0; border-width: 0; }
+.p-pair > section[data-block="main"] > ul + .body + .figure > img { display: block; height: 33mm; width: auto; margin: 0; border: 0.8mm solid var(--c-ink); border-radius: var(--radius-2); }
+/* 証拠の絵は角を丸める */
+.p-pair > [data-block="main"] > .body + .figure > img { border-radius: var(--radius-1); margin-top: var(--sp-1); }
+/* 右の箱の工夫の段: 箇条書きのすぐ下に、証拠の小さな画面の切り抜きを置く（2つまで横に並ぶ） */
+.p-pair > [data-block="sub"] > ul + .figure { grid-column: 2 / -1; grid-auto-flow: column; justify-content: start; column-gap: var(--sp-4); justify-items: start; min-height: 0; padding: var(--sp-2) var(--sp-3) var(--sp-4) 0; border-top-width: 0; }
+.p-pair > [data-block="sub"] > ul + .figure > img { height: 22mm; width: auto; border-radius: var(--radius-1); }
+/* 数字を横に並べる組み（class のない div で包む）: 外の div が行、内の div が数字と説明の1組。大きさは一段下げる */
+.p-pair > .block > div { grid-column: 2 / -1; display: flex; column-gap: var(--sp-6); padding: var(--sp-4) var(--sp-3) var(--sp-3) 0; border-top: var(--bw-1) solid var(--c-tint); }
+.p-pair > .block > div > div > .stat-value { font-size: var(--fs-4); }
+/* 強調の3段（DDR-0018）: strong＝墨色の太字、span＝赤、strong の中の span＝赤の太字。結果の数字は赤の太字。項目名と札は強調色のまま */
+.p-pair > .block > .body > span:not([data-claim]), .p-pair > .block > .body > strong > span, .p-pair > .block > ul > li > span, .p-pair > .block > ul > li > strong > span { color: var(--c-hot); }
+.p-pair > .block .stat-value { color: var(--c-hot); }
+/* 段が2行にわたるとき（箇条書きの下に本文が続く）は、項目名を2行ぶんの高さに置く（3行の項目名が収まる） */
+.p-pair > .block > .subheading:has(+ ul + .body) { grid-row: span 2; }
+.p-pair > .block > ul > li > strong { font-weight: var(--fw-bold); color: var(--c-ink); }
+.p-pair > .block > div > div > .stat-label { font-size: var(--fs-2); color: var(--c-ink); }
+/* 説明を数字の上に置いたとき（上から読む順）: 説明と数字の間を少し空け、2つめの組は細い縦線で仕切る */
+.p-pair > .block > div > div > .stat-label:first-child { margin-bottom: var(--sp-1); }
+.p-pair > .block > div > div:has(> .stat-label:first-child) + div { border-left: var(--bw-1) solid var(--c-line); padding-left: var(--sp-6); }
+/* 箇条書きのすぐ後ろの文は、同じ段の締めの1行（矢印で受ける結論など）。段の線を引かず、箇条書きに寄せる */
+.p-pair > .block > ul:has(+ .body) { padding-bottom: 0; }
+.p-pair > .block > ul + .body { grid-column: 2 / -1; border-top-width: 0; padding-top: 0; }

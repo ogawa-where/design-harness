@@ -1,0 +1,16 @@
+/* 方向1「墨と朱」: 白い紙に墨の明朝、朱を1色。静かで、文章を読ませる。 */
+:root {
+  --font-display: "Hiragino Mincho ProN", "Hiragino Mincho Pro", serif;
+  --font-latin: "Didot", "Bodoni 72", "Hiragino Mincho ProN", serif;
+  --fw-heavy: 600;
+  --c-paper: #fdfcfa;
+  --c-ink: #1a1a1a;
+  --c-ink-2: #55524d;
+  --c-line: #cfcac2;
+  --c-tint: #f3efe8;
+  --c-accent: #b3261e;
+  --c-on-accent: #ffffff;
+  --c-deep: #1a1a1a;
+  --c-on-deep: #fdfcfa;
+  --c-on-deep-2: #cfcac2;
+}

@@ -1,0 +1,188 @@
+{
+  "note": "使ってよい class の一覧。max は1枚の中で使える回数の上限（SRC-004）。型の class（p-*）は patterns.json が管理する。",
+  "components": [
+    {
+      "class": "sheet",
+      "use": "用紙。1枚に1つ",
+      "max": 1
+    },
+    {
+      "class": "block",
+      "use": "内容のまとまり。必ず data-block を付ける。置き場所は型が決める"
+    },
+    {
+      "class": "bleed",
+      "use": "用紙の端まで届く色の面。文字を入れない。data-bleed を付ける",
+      "max": 2
+    },
+    {
+      "class": "eyebrow",
+      "use": "見出しの上の小さなラベル",
+      "max": 6
+    },
+    {
+      "class": "headline",
+      "use": "主張。h1 に付ける。1枚に1つ",
+      "max": 1
+    },
+    {
+      "class": "headline-xl",
+      "use": "主張をいちばん大きいサイズにする。headline と併用",
+      "max": 1
+    },
+    {
+      "class": "lede",
+      "use": "主張を1〜2文で補う",
+      "max": 1
+    },
+    {
+      "class": "heading",
+      "use": "まとまりの見出し"
+    },
+    {
+      "class": "subheading",
+      "use": "まとまりの中の小見出し"
+    },
+    {
+      "class": "body",
+      "use": "本文"
+    },
+    {
+      "class": "pull",
+      "use": "強く言いたい1文",
+      "max": 3
+    },
+    {
+      "class": "steps",
+      "use": "過程を順に見せる並び",
+      "max": 2
+    },
+    {
+      "class": "steps-row",
+      "use": "steps を横に並べる",
+      "max": 1
+    },
+    {
+      "class": "steps-two",
+      "use": "steps を2列に並べる",
+      "max": 1
+    },
+    {
+      "class": "step",
+      "use": "過程の1段。番号は自動で振る"
+    },
+    {
+      "class": "stat",
+      "use": "数値の強調",
+      "max": 4
+    },
+    {
+      "class": "stat-value",
+      "use": "強調する数値。data-claim が必須",
+      "max": 4
+    },
+    {
+      "class": "stat-label",
+      "use": "数値の意味と条件",
+      "max": 4
+    },
+    {
+      "class": "quote",
+      "use": "引用。data-claim が必須",
+      "max": 1
+    },
+    {
+      "class": "panel",
+      "use": "淡い色の面",
+      "max": 3
+    },
+    {
+      "class": "on-deep",
+      "use": "濃い面の上の文字"
+    },
+    {
+      "class": "on-deep-2",
+      "use": "濃い面の上の、控えめな文字"
+    },
+    {
+      "class": "note",
+      "use": "補足"
+    },
+    {
+      "class": "tag",
+      "use": "分類のしるし",
+      "max": 6
+    },
+    {
+      "class": "rule",
+      "use": "区切りの線",
+      "max": 3
+    },
+    {
+      "class": "meta",
+      "use": "氏名・所属など",
+      "max": 2
+    },
+    {
+      "class": "figure",
+      "use": "図"
+    },
+    {
+      "class": "caption",
+      "use": "図の説明"
+    },
+    {
+      "class": "source",
+      "use": "出典"
+    },
+    {
+      "class": "motif",
+      "use": "モチーフの図（SVG）。色は m-* の class で付ける",
+      "max": 3
+    },
+    {
+      "class": "m-accent",
+      "use": "図: 差し色の塗り"
+    },
+    {
+      "class": "m-ink",
+      "use": "図: 墨の塗り"
+    },
+    {
+      "class": "m-tint",
+      "use": "図: 淡い面の塗り"
+    },
+    {
+      "class": "m-wood",
+      "use": "図: 木の色の塗り"
+    },
+    {
+      "class": "m-paper",
+      "use": "図: 紙の色の塗り"
+    },
+    {
+      "class": "m-on-deep",
+      "use": "図: 濃い面の上の塗り"
+    },
+    {
+      "class": "m-line",
+      "use": "図: 墨の線"
+    },
+    {
+      "class": "m-line-soft",
+      "use": "図: 控えめな線"
+    },
+    {
+      "class": "m-line-accent",
+      "use": "図: 差し色の線"
+    },
+    {
+      "class": "m-line-on-deep",
+      "use": "図: 濃い面の上の線"
+    },
+    {
+      "class": "m-dash",
+      "use": "図: 点線にする"
+    }
+  ]
+}

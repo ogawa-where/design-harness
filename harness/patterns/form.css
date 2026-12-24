@@ -1,0 +1,56 @@
+/* 型「form」: 応募先が配った様式（上に表題と設問文がある A4 横）に重ねて出すための紙面。
+   上 55mm は様式の表題と設問文のために空ける。その下に、題の1行と、
+   左上=背景、右上=課題、左下=工夫、右下=結果 の4つの箱を置く（田の字）。
+   様式と同じ言葉づかいで組む: 素朴なゴシック1書体、墨の罫の箱、墨ベタの見出し帯。
+   題は様式の表題より小さくする。色は、文の中の要の言葉（strong）と、受賞の囲みだけ。
+   使わないもの: 大きな題と小さな説明文の組、明朝、極太、角丸、影、淡い面、見出しの一語だけの色、
+   字間を空けた小ラベル、見出しの上や下の短い線。
+   仕上げは npm run compose で、様式のファイルを上に重ねる（DDR-0010〜DDR-0013）。 */
+
+/* 様式の地は白なので、この型では紙の色を白にそろえる */
+html:has(.p-form) { --c-paper: #ffffff; }
+
+.p-form { padding-top: 56mm; padding-bottom: 11mm; grid-template-rows: auto auto minmax(0, 1fr); row-gap: var(--sp-3); }
+
+/* 題: 1行。右に、何の話かを小さく添える */
+.p-form > [data-block="hero"] { grid-column: 1 / span 12; grid-row: 1; display: flex; align-items: baseline; column-gap: var(--sp-5); }
+.p-form > [data-block="hero"] > .headline { font-size: var(--fs-5); font-weight: var(--fw-bold); letter-spacing: var(--ls-0); }
+.p-form > [data-block="hero"] > .lede { font-size: var(--fs-2); line-height: var(--lh-snug); margin-top: 0; color: var(--c-ink); }
+
+/* 4つの箱 */
+.p-form > [data-block="background"] { grid-column: 1 / span 6; grid-row: 2; }
+.p-form > [data-block="issue"] { grid-column: 7 / span 6; grid-row: 2; }
+.p-form > [data-block="craft"] { grid-column: 1 / span 6; grid-row: 3; }
+.p-form > [data-block="result"] { grid-column: 7 / span 6; grid-row: 3; }
+.p-form > section.block { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-3); align-content: start; border: var(--bw-1) solid var(--c-line); padding-bottom: var(--sp-2); }
+
+/* 見出し帯: テーマの濃い面の色（--c-deep）に、その上の字の色。項目名（span）と、その箱で言うこと */
+.p-form > .block > .heading { grid-column: 1 / span 2; display: flex; align-items: baseline; column-gap: var(--sp-4); background-color: var(--c-deep); color: var(--c-on-deep); font-size: var(--fs-3); font-weight: var(--fw-bold); line-height: var(--lh-snug); padding: var(--sp-1) var(--sp-3); margin-bottom: var(--sp-2); }
+.p-form > .block > .heading > span { font-weight: var(--fw-regular); }
+
+/* 箱の中の文 */
+.p-form > .block > .subheading { grid-column: 1; font-size: var(--fs-3); padding-left: var(--sp-3); margin-bottom: var(--sp-1); }
+.p-form > .block > .body { grid-column: 1; font-size: var(--fs-3); line-height: var(--lh-snug); padding-left: var(--sp-3); }
+.p-form > .block > .body + .body { margin-top: var(--sp-2); }
+.p-form > .block > .body > strong { font-weight: var(--fw-bold); color: var(--c-accent); }
+.p-form > .block > .note { grid-column: 1; font-size: var(--fs-2); line-height: var(--lh-snug); padding-left: var(--sp-3); color: var(--c-ink); }
+
+/* 絵は箱の右下に大きく */
+.p-form > .block > .figure { grid-column: 2; grid-row: 2 / span 8; display: grid; row-gap: var(--sp-1); align-content: end; padding-right: var(--sp-3); }
+.p-form > .block > .figure > img { width: auto; height: 30mm; object-fit: contain; }
+/* 絵がまだ無いときも、絵の高さのぶん場所を取っておく */
+.p-form > [data-block="background"] > .figure, .p-form > [data-block="issue"] > .figure { min-height: 30mm; }
+
+/* 工夫: やったことを3つ。行の頭に小さな四角、下に小さく補足。絵は箱の右下 */
+.p-form > [data-block="craft"] > .body { position: relative; padding-left: var(--sp-5); font-weight: var(--fw-bold); }
+.p-form > [data-block="craft"] > .body::before { content: ""; position: absolute; left: var(--sp-3); top: var(--sp-2); width: var(--sp-2); height: var(--sp-2); background-color: var(--c-accent); }
+.p-form > [data-block="craft"] > .note { padding-left: var(--sp-5); }
+.p-form > [data-block="craft"] > .note + .body { margin-top: var(--sp-4); }
+.p-form > [data-block="craft"] > .body, .p-form > [data-block="craft"] > .note { grid-column: 1 / span 2; padding-right: var(--sp-3); }
+.p-form > [data-block="craft"] > .figure { grid-column: 1 / span 2; grid-row: auto; justify-items: end; min-height: 30mm; margin-top: var(--sp-2); }
+
+/* 結果: 別々のことを、小さな項目名で分けて並べる。右に賞状を大きく */
+.p-form > [data-block="result"] > .subheading { font-size: var(--fs-2); color: var(--c-accent); margin-bottom: 0; }
+.p-form > [data-block="result"] > .body + .subheading { margin-top: var(--sp-4); }
+.p-form > [data-block="result"] > .figure { align-content: start; min-height: 71mm; }
+.p-form > [data-block="result"] > .figure > img { height: 68mm; border: var(--bw-1) solid var(--c-line); }

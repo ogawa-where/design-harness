@@ -1,0 +1,20 @@
+/* 方向6「箱と墨」: 様式と同じ素朴なゴシック1書体（太さは2つだけ）、墨の罫の箱、墨ベタの見出し帯。赤は文の中の要の言葉だけ。
+   本人が PowerPoint で箱を置いて作った1枚に見せる（DDR-0013）。 */
+:root {
+  --font-text: "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  --font-display: "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  --font-latin: "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  --fw-regular: 300;
+  --fw-bold: 600;
+  --fw-heavy: 600;
+  --c-paper: #ffffff;
+  --c-ink: #111111;
+  --c-ink-2: #444444;
+  --c-line: #111111;
+  --c-tint: #f2f2f2;
+  --c-accent: #c8102e;
+  --c-on-accent: #ffffff;
+  --c-deep: #111111;
+  --c-on-deep: #ffffff;
+  --c-on-deep-2: #dddddd;
+}

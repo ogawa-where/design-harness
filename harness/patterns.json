@@ -1,0 +1,271 @@
+{
+ "note": "配置の型。紙面は型を1つ選び、まとまり（data-block）を型の枠に置く。枠の場所は patterns/*.css が決め、page.css では動かさない。maxChars は枠に入れる文字数の目安（PAT-003）。",
+ "patterns": [
+  {
+   "name": "split",
+   "class": "p-split",
+   "css": "patterns/split.css",
+   "bleed": 1,
+   "useWhen": "主張を一言で強く言える。右側で過程を3〜4段に分けて説明したい。",
+   "avoidWhen": "主張が長い。過程が5段を超える。",
+   "slots": [
+    {
+     "name": "hero",
+     "required": true,
+     "purpose": "主張（h1）と、それを補う1〜2文。濃い面の上",
+     "maxChars": 110
+    },
+    {
+     "name": "motif",
+     "required": false,
+     "purpose": "モチーフの図。濃い面の上",
+     "maxChars": 0
+    },
+    {
+     "name": "meta",
+     "required": true,
+     "purpose": "氏名・所属など。濃い面の上",
+     "maxChars": 60
+    },
+    {
+     "name": "process",
+     "required": true,
+     "purpose": "過程。壁、工夫、直したことを順に",
+     "maxChars": 330
+    },
+    {
+     "name": "result",
+     "required": true,
+     "purpose": "結果と、そこから得たこと",
+     "maxChars": 200
+    },
+    {
+     "name": "digital",
+     "required": true,
+     "purpose": "使ったデジタル・テクノロジーと、何を作ったか",
+     "maxChars": 130
+    }
+   ],
+   "readingOrder": [
+    "hero",
+    "process",
+    "result",
+    "digital",
+    "meta"
+   ]
+  },
+  {
+   "name": "timeline",
+   "class": "p-timeline",
+   "css": "patterns/timeline.css",
+   "bleed": 0,
+   "useWhen": "時間の順に追うと伝わる。段ごとに同じ重みで見せたい。",
+   "avoidWhen": "山場が1つに集中している。段の長さがばらばら。",
+   "slots": [
+    {
+     "name": "hero",
+     "required": true,
+     "purpose": "主張（h1）と、それを補う1〜2文",
+     "maxChars": 130
+    },
+    {
+     "name": "motif",
+     "required": false,
+     "purpose": "モチーフの図。小さく",
+     "maxChars": 0
+    },
+    {
+     "name": "meta",
+     "required": true,
+     "purpose": "氏名・所属など",
+     "maxChars": 60
+    },
+    {
+     "name": "process",
+     "required": true,
+     "purpose": "過程。横に4段",
+     "maxChars": 360
+    },
+    {
+     "name": "result",
+     "required": true,
+     "purpose": "結果",
+     "maxChars": 220
+    },
+    {
+     "name": "digital",
+     "required": true,
+     "purpose": "使ったデジタル・テクノロジーと、何を作ったか",
+     "maxChars": 120
+    },
+    {
+     "name": "learning",
+     "required": true,
+     "purpose": "学びと、これからどう生かすか",
+     "maxChars": 120
+    }
+   ],
+   "readingOrder": [
+    "hero",
+    "process",
+    "result",
+    "digital",
+    "learning"
+   ],
+   "maxHeadlineLines": 2
+  },
+  {
+   "name": "poster",
+   "class": "p-poster",
+   "css": "patterns/poster.css",
+   "bleed": 1,
+   "useWhen": "モチーフで経験を象徴できる。文章を絞り、絵として覚えてもらいたい。",
+   "avoidWhen": "説明に文章の量が要る。モチーフと経験のつながりが弱い。",
+   "slots": [
+    {
+     "name": "hero",
+     "required": true,
+     "purpose": "主張（h1）と、それを補う1文",
+     "maxChars": 110
+    },
+    {
+     "name": "meta",
+     "required": true,
+     "purpose": "氏名・所属など",
+     "maxChars": 60
+    },
+    {
+     "name": "wall",
+     "required": true,
+     "purpose": "ぶつかった壁",
+     "maxChars": 150
+    },
+    {
+     "name": "motif",
+     "required": true,
+     "purpose": "モチーフの図。中央に大きく",
+     "maxChars": 0
+    },
+    {
+     "name": "craft",
+     "required": true,
+     "purpose": "工夫と、使ったデジタル・テクノロジー",
+     "maxChars": 190,
+     "note": "試した工夫、結果を見て直したこと、使った技術。くり返したことが分かるように書く"
+    },
+    {
+     "name": "result",
+     "required": true,
+     "purpose": "結果。濃い帯の上",
+     "maxChars": 80
+    },
+    {
+     "name": "learning",
+     "required": true,
+     "purpose": "学びと、これからどう生かすか。濃い帯の上",
+     "maxChars": 80
+    }
+   ],
+   "readingOrder": [
+    "hero",
+    "wall",
+    "craft",
+    "result",
+    "learning"
+   ],
+   "caution": "過程を置く枠が2つしかない。段を4つ以上見せたい内容なら split か timeline を使う",
+   "maxHeadlineLines": 2
+  },
+  {
+   "name": "form",
+   "class": "p-form",
+   "css": "patterns/form.css",
+   "bleed": 0,
+   "useWhen": "応募先が配った様式（上に表題と設問文がある A4 横）に重ねて出す。1つの経験を 左上=背景、右上=課題、左下=工夫、右下=結果 の4つの箱（田の字）で読ませたい。",
+   "avoidWhen": "様式の指定がない。絵を大きく見せたい。",
+   "caution": "上の 56mm は様式の表題と設問文のために空ける。様式と同じ言葉づかいで組む（素朴なゴシック1書体で太さは2つ、罫の箱、見出し帯）。題は様式の表題より小さく、1行。右に、何の話かを短く添える。見出し帯には項目名（背景・課題・工夫・結果）を入れ、span でその箱の言いたいことを続ける。4つとも同じ形にする。工夫は、やったことを body、補足を note で、3組まで。絵は箱の右下に1つ。結果は、別々のこと（成果、受賞、発表など）をつなげて1文にせず、小さな項目名（subheading）で分けて、起きた順に並べる。右に賞状。色は、文の中の要の言葉（strong）、結果の項目名、箱の罫と見出し帯（テーマの色）だけ。絵は見出しの内容と合うものを箱の右下に大きく。使わないもの: 大きな題と小さな説明文の組、明朝、極太、角丸、影、淡い面、見出しの一語だけの色、字間を空けた小ラベル、見出しの上や下の短い線、Webページに見える組み方。文は本人を主語にして、固有名詞と動詞で書く。仕上げは npm run compose で様式に重ねる。",
+   "reservedTopMm": 55,
+   "slots": [
+    {
+     "name": "hero",
+     "required": true,
+     "purpose": "主張（h1、1行）と、それを補う1文",
+     "maxChars": 90
+    },
+    {
+     "name": "background",
+     "required": true,
+     "purpose": "背景。なぜその問いが要るのか",
+     "maxChars": 90
+    },
+    {
+     "name": "issue",
+     "required": true,
+     "purpose": "課題。今あるものでは何ができないか、何が求められるか",
+     "maxChars": 100
+    },
+    {
+     "name": "craft",
+     "required": true,
+     "purpose": "工夫。自分が考え、作り、進め方を変えたこと。文で書き、下に流れの図を1つ置ける",
+     "maxChars": 260
+    },
+    {
+     "name": "result",
+     "required": true,
+     "purpose": "結果と、そこから先",
+     "maxChars": 160
+    }
+   ],
+   "readingOrder": [
+    "hero",
+    "background",
+    "issue",
+    "craft",
+    "result"
+   ]
+  },
+  {
+   "name": "pair",
+   "class": "p-pair",
+   "css": "patterns/pair.css",
+   "bleed": 0,
+   "useWhen": "応募先が配った様式（上に表題と設問文がある A4 横）に重ねて出す。2つの経験を、主（左、広い）と従（右、狭い）に並べ、1つの軸でつなげて読ませたい。",
+   "avoidWhen": "経験が1つ（型 form を使う）。2つの経験に共通の軸がない。",
+   "reservedTopMm": 55,
+   "caution": "上の 56mm は様式のために空ける。箱は角を丸め、見出し帯は淡い面にして、下の1行は面も線も置かず、項目名（em）と文だけにして（箱より目立たせない）、硬く機械的に見えないようにする。いちばん言いたい数字は、本文から抜き出して大きく置く（stat-value、台帳の番号が要る）。左右は対等にしない。左は主の経験で、過程（背景・課題・工夫・結果）を段で書く。右は従の経験で、きっかけ・工夫・結果。段は、小さな項目名（subheading）と、すぐ後の本文（body）か箇条書き（ul）の組。絵は本文のすぐ後に置くと、その段の右に入る。別々の結果は em の小さな項目名で分け、つなげて1文にしない。下の1行（closing）は淡い面に置く。題の言い直しにしない。頭に em で短い項目名を付けられる。「誰よりも」のような比べようのない言い方をしない。色は、文の中の要の言葉（strong）と項目名だけ。仕上げは npm run compose で様式に重ねる。",
+   "slots": [
+    {
+     "name": "hero",
+     "required": true,
+     "purpose": "主張（h1、1行）と、何の話かの短い添え書き",
+     "maxChars": 60
+    },
+    {
+     "name": "main",
+     "required": true,
+     "purpose": "主の経験。背景・課題・工夫・結果の段",
+     "maxChars": 420
+    },
+    {
+     "name": "sub",
+     "required": true,
+     "purpose": "従の経験。きっかけ・工夫・結果の段",
+     "maxChars": 260
+    },
+    {
+     "name": "closing",
+     "required": true,
+     "purpose": "下の1行。題の言い直しにしない。2つの箱に入らない事実（紙面の作り方など）を、自分を主語にして言い切る",
+     "maxChars": 90
+    }
+   ],
+   "readingOrder": [
+    "hero",
+    "main",
+    "sub",
+    "closing"
+   ]
+  }
+ ]
+}

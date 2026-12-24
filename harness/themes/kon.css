@@ -1,0 +1,14 @@
+/* 方向4「紺と橙」: 白い紙に紺がかった墨のゴシック、橙を1色。飾らず、本人が組んだ資料に見せる。差し色は題の要の言葉と、図の要の線だけに使う。 */
+:root {
+  --fw-heavy: 700;
+  --c-paper: #ffffff;
+  --c-ink: #1a2430;
+  --c-ink-2: #55606b;
+  --c-line: #b9c0c7;
+  --c-tint: #f3f1ec;
+  --c-accent: #ad4b08;
+  --c-on-accent: #ffffff;
+  --c-deep: #1a2430;
+  --c-on-deep: #ffffff;
+  --c-on-deep-2: #c9ced3;
+}

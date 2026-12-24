@@ -1,0 +1,21 @@
+/* 方向7「水面」: 白い地に、澄んだ水の青。墨は少し青みのある濃い色。面は淡い水色だけ。
+   応募先の「水」の言葉と、白と水色で広く余白を取る公開サイトの空気に寄せる。ロゴ、商標、公式の紙面の作りは使わない（DDR-0014）。 */
+:root {
+  --font-text: "Arial", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  --font-display: "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  --font-latin: "Arial", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  --fw-regular: 300;
+  --fw-bold: 600;
+  --fw-heavy: 600;
+  --c-paper: #ffffff;
+  --c-ink: #1c2b33;
+  --c-ink-2: #4a5c66;
+  --c-line: #7cc4de;
+  --c-tint: #e4f4fa;
+  --c-accent: #006f94;
+  --c-hot: #c2272d; /* 赤。強調の上の2段に使う（DDR-0018） */
+  --c-on-accent: #ffffff;
+  --c-deep: #e4f4fa;
+  --c-on-deep: #0b5673;
+  --c-on-deep-2: #1c2b33;
+}
